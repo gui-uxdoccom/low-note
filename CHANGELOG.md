@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Screenshots of the menu and the Bluetooth permission prompt in the README.
+- Screenshots in the README: the menu, the low battery alert, and both permission prompts.
 - Step-by-step install guide with a troubleshooting table.
 
 ### Changed

@@ -16,6 +16,10 @@ I keep a JBL speaker connected to my Mac and use it every day, including for mee
 
 This app puts the battery level in the menu bar and sends a notification at 10%, so there is time to plug it in before that happens.
 
+<p align="center">
+  <img src="Assets/screenshot-notification.png" width="359" alt="Notification: JBL Go 4 battery low. 10% remaining. Plug it in to keep listening.">
+</p>
+
 > **Unofficial.** This project is not affiliated with, endorsed by, or supported by JBL or Harman. "JBL" is a trademark of Harman International Industries. The app relies on undocumented behaviour that a firmware update could change.
 
 ## Supported speakers
@@ -71,10 +75,14 @@ The app has no window and no Dock icon. Look for a small speaker icon in the men
 ### 5. Answer the two permission questions
 
 - **"JBL Battery" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
-- **Notifications:** choose **Allow** if you want the low battery warning. The app works without it.
+- **"JBL Battery" Notifications:** this one appears as a banner at the top right of the screen. Move the pointer over it and choose **Allow** if you want the low battery warning. The app works without it.
 
 <p align="center">
   <img src="Assets/screenshot-bluetooth-prompt.png" width="295" alt="macOS dialog: &quot;JBL Battery&quot; would like to use Bluetooth. JBL Battery connects to your JBL speaker for about a second at a time to read its battery level. Buttons: Don't Allow, Allow.">
+</p>
+
+<p align="center">
+  <img src="Assets/screenshot-notification-prompt.png" width="369" alt="macOS banner: &quot;JBL Battery&quot; Notifications. Notifications may include alerts, sounds, and icon badges.">
 </p>
 
 ### 6. Check that it works
