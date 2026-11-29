@@ -9,8 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `install.sh`, which builds the app, copies it into the Applications folder and opens it.
-- README: how to reopen the app after quitting, and how to update.
-- The menu bar icon now shows the battery level: a speaker with a level meter beside it that fills as the battery charges.
+- README: the install guide now ends with the app in Applications, and explains how to reopen, update and remove it.
+- The menu bar icon now shows the battery level: the speaker is an empty outline when the battery is flat and fills up solid as it charges.
 - Troubleshooting screenshot showing where to switch on notifications in System Settings.
 
 ## [0.6.0] - 2026-11-29

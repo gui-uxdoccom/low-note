@@ -58,23 +58,17 @@ git clone https://github.com/gui-uxdoccom/low-note.git
 cd low-note
 ```
 
-### 3. Build the app
+### 3. Install the app
 
 ```bash
-./build.sh
+./install.sh
 ```
 
-After a few seconds it prints `Built build/Low Note.app`.
-
-### 4. Open it
-
-```bash
-open "build/Low Note.app"
-```
+This one command builds Low Note, puts it in your **Applications** folder and opens it. After a few seconds it prints `Installed and opened /Applications/Low Note.app`.
 
 The app has no window and no Dock icon. Look for a small speaker icon in the menu bar, at the top right of your screen.
 
-### 5. Answer the two permission questions
+### 4. Answer the two permission questions
 
 - **"Low Note" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
 - **"Low Note" Notifications:** this one appears as a banner at the top right of the screen. Move the pointer over it, click **Options**, then choose **Allow** if you want the low battery warning. The app works without it. If the banner disappears before you answer, you can turn notifications on later under **System Settings > Notifications > Low Note**.
@@ -87,23 +81,19 @@ The app has no window and no Dock icon. Look for a small speaker icon in the men
   <img src="Assets/screenshot-notification-prompt.png" width="381" alt="macOS banner: &quot;Low Note&quot; Notifications. Notifications may include alerts, sounds, and icon badges. The Options button is open, showing Allow and Don't Allow.">
 </p>
 
-### 6. Check that it works
+### 5. Check that it works
 
-Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash next to the speaker icon turns into a percentage.
+Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash next to the speaker icon turns into a percentage, and the icon fills up to match.
 
-### 7. Keep it
+### 6. Start it automatically (optional)
 
-1. Install it into your **Applications** folder. This one command builds the app, copies it there and opens it:
+Open **System Settings > General > Login Items** and add Low Note, so it starts whenever you log in.
 
-   ```bash
-   ./install.sh
-   ```
+### Reopening, updating and removing
 
-2. To start it automatically, open **System Settings > General > Login Items** and add Low Note.
-
-If you quit Low Note, reopen it like any other app: press ⌘ Space, type "Low Note" and press Return, or open it from the Applications folder. It has no Dock icon; look for the speaker in the menu bar.
-
-To update later, download the new code and run `./install.sh` again.
+- **Reopen it after quitting:** press ⌘ Space, type "Low Note" and press Return, or open it from the Applications folder like any other app.
+- **Update it:** download the new code (`git pull` inside the `low-note` folder) and run `./install.sh` again. Your permissions are kept.
+- **Remove it:** quit Low Note from its menu and drag it from Applications to the Trash.
 
 ### If something does not work
 
@@ -122,7 +112,7 @@ To turn the low battery warning on after the first launch, open **System Setting
 
 ## Using it
 
-- The menu bar shows a speaker icon with a small level meter beside it, plus the percentage, for example `60%` or `60%⚡` while charging. The meter fills from the bottom as the battery charges.
+- The menu bar shows a speaker icon and the percentage, for example `60%` or `60%⚡` while charging. The speaker itself is the gauge: it is an empty outline when the battery is flat and fills up solid as it charges.
 - A dash (`–`) means the speaker is off, out of range, or has not answered yet.
 - Click the icon for details, **Refresh Now**, **Forget This Speaker** and **Quit**.
 - The app remembers the first supported speaker it finds, so a neighbour's speaker is ignored. Use **Forget This Speaker** to switch to a different one.
@@ -168,7 +158,7 @@ To add one:
 
 - [Sources/BatteryProtocol.swift](Sources/BatteryProtocol.swift): the protocol details (request bytes, reply parsing, supported models). No Bluetooth calls, so it is unit tested.
 - [Sources/LowBatteryAlert.swift](Sources/LowBatteryAlert.swift): the rule for when to warn about a low battery. Also unit tested.
-- [Sources/MenuBarIcon.swift](Sources/MenuBarIcon.swift): draws the menu bar icon and its level meter. To check a design change by eye, build and run [Scripts/icon-preview/main.swift](Scripts/icon-preview/main.swift); the command is at the top of that file.
+- [Sources/MenuBarIcon.swift](Sources/MenuBarIcon.swift): draws the menu bar icon, a speaker that fills with the charge. To check a design change by eye, build and run [Scripts/icon-preview/main.swift](Scripts/icon-preview/main.swift); the command is at the top of that file.
 - [Sources/main.swift](Sources/main.swift): the menu bar app, Bluetooth handling and notifications.
 - [Tests/main.swift](Tests/main.swift): tests, including frames captured from a real Go 4.
 
