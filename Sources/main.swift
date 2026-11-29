@@ -68,6 +68,12 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         statusItem.menu = menu
         show(title: " –", info: "Looking for speaker…")
 
+        if CommandLine.arguments.contains("--test-open-menu") {
+            // For checking the alert-click behaviour without clicking an alert.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.openMenu() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { self.statusItem.menu?.cancelTracking() }
+        }
+
         central = CBCentralManager(delegate: self, queue: nil)
         Timer.scheduledTimer(withTimeInterval: pollInterval, repeats: true) { [weak self] _ in self?.poll() }
     }
@@ -221,7 +227,10 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
     }
 
     // Re-check each time the menu opens, so the item disappears once fixed.
-    func menuWillOpen(_ menu: NSMenu) { refreshNotificationState() }
+    func menuWillOpen(_ menu: NSMenu) {
+        refreshNotificationState()
+        if CommandLine.arguments.contains("--test-open-menu") { log("menu opened") }
+    }
 
     @objc func openNotificationSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
@@ -236,9 +245,20 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         DispatchQueue.main.async {
             log("alert clicked")
             self.poll()
-            self.statusItem.button?.performClick(nil)
+            self.openMenu()
         }
         completionHandler()
+    }
+
+    /// Opens the menu under the menu bar item, as if it had been clicked.
+    /// The short delay lets macOS finish bringing the app forward first;
+    /// without it the menu does not appear.
+    func openMenu() {
+        NSApp.activate(ignoringOtherApps: true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            guard let button = self.statusItem.button, let menu = self.statusItem.menu else { return }
+            menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 5), in: button)
+        }
     }
 
     // Show the alert even if the app's menu happens to be open.
