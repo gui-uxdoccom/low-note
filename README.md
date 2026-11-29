@@ -6,6 +6,10 @@
 
 A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging, and warns you when it gets low.
 
+<p align="center">
+  <img src="Assets/screenshot-menu.png" width="470" alt="The menu bar shows a speaker icon and 60%. The open menu reads: JBL Go 4: 60%, Last read 2:18 PM, Refresh Now, Forget This Speaker, Quit JBL Battery.">
+</p>
+
 ## Why this exists
 
 I keep a JBL speaker connected to my Mac and use it every day, including for meetings. The problem was that I never knew when it was about to run out of battery. macOS shows nothing for it, and the JBL Portable app only exists for phones, so the first sign of a low battery was the speaker going quiet in the middle of a call.
@@ -22,31 +26,70 @@ This app puts the battery level in the menu bar and sends a notification at 10%,
 | Other JBL Portable app speakers (Charge, Flip, Clip, Xtreme…) | Not supported yet. They probably use the same protocol, but each model has to be confirmed on real hardware before it is added. See [Adding a speaker model](#adding-a-speaker-model). |
 | JBL headphones and earbuds | Not supported. They use a different message format. |
 
-## Requirements
+## Install, step by step
 
-- macOS 12 or later
-- Xcode Command Line Tools, to build the app: `xcode-select --install`
+You need a Mac running macOS 12 or later. The whole thing takes about five minutes, most of it waiting for step 1.
 
-## Install
+There is no ready-made download yet, because distributing a Mac app that opens without security warnings requires a paid Apple Developer account. For now you build the app on your own Mac. You do not need to know how to code; you only paste a few commands.
 
-There is no ready-made download yet, because distributing a Mac app that opens without security warnings requires a paid Apple Developer account. For now you build it yourself, which takes a few seconds:
+### 1. Install Apple's command line tools (one time)
+
+Open the **Terminal** app (press ⌘ Space, type "Terminal", press Return) and paste:
+
+```bash
+xcode-select --install
+```
+
+Click **Install** in the window that appears and wait for it to finish. If it says the tools are already installed, move on.
+
+### 2. Download the code
 
 ```bash
 git clone https://github.com/gui-uxdoccom/jbl-battery.git
+```
+
+```bash
 cd jbl-battery
+```
+
+### 3. Build the app
+
+```bash
 ./build.sh
+```
+
+After a few seconds it prints `Built build/JBL Battery.app`.
+
+### 4. Open it
+
+```bash
 open "build/JBL Battery.app"
 ```
 
-On first launch macOS asks two things:
+The app has no window and no Dock icon. Look for a small speaker icon in the menu bar, at the top right of your screen.
 
-- **Bluetooth:** choose **Allow**; the app cannot read the speaker without it.
-- **Notifications:** allow them if you want the low battery warning. The app works without it.
+### 5. Answer the two permission questions
 
-To keep it around:
+- **"JBL Battery" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
+- **Notifications:** choose **Allow** if you want the low battery warning. The app works without it.
 
-1. Move `build/JBL Battery.app` to your Applications folder.
-2. To start it at login, add it under **System Settings > General > Login Items**.
+### 6. Check that it works
+
+Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash next to the speaker icon turns into a percentage.
+
+### 7. Keep it
+
+1. Move `build/JBL Battery.app` to your **Applications** folder.
+2. To start it automatically, open **System Settings > General > Login Items** and add JBL Battery.
+
+### If something does not work
+
+| What you see | What to do |
+|---|---|
+| A dash (`–`) that never becomes a number | Check the speaker is on, nearby, and one of the [supported speakers](#supported-speakers). Close the JBL app on your phone, then choose **Refresh Now**. |
+| `!` next to the icon | Bluetooth access was denied. Turn it on under **System Settings > Privacy & Security > Bluetooth**. |
+| No low battery banner | Notifications may be off (the menu will say so), or a Focus mode is hiding banners. Alerts still land in Notification Center. |
+| The wrong speaker is shown | Choose **Forget This Speaker**, with only your speaker switched on nearby. |
 
 ## Using it
 
