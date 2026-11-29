@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Screenshots of the menu and the Bluetooth permission prompt in the README.
 - Step-by-step install guide with a troubleshooting table.
 
+### Changed
+
+- The app's bundle ID is now `io.github.gui-uxdoccom.jbl-battery`. If you built an earlier version, macOS will ask for the Bluetooth and notification permissions once more.
+
 ### Fixed
 
 - The test alert (`--test-notification`) now names the detected speaker instead of a generic "JBL speaker".
