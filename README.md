@@ -105,6 +105,12 @@ Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash
 | No low battery banner | Notifications may be off (the menu will say so), or a Focus mode is hiding banners. Alerts still land in Notification Center. |
 | The wrong speaker is shown | Choose **Forget This Speaker**, with only your speaker switched on nearby. |
 
+To turn the low battery warning on after the first launch, open **System Settings > Notifications > Low Note** and switch on **Allow notifications**:
+
+<p align="center">
+  <img src="Assets/screenshot-notification-settings.png" width="495" alt="System Settings, Low Note notifications page. The Allow notifications switch is on. Desktop, Notification Center and Lock Screen are ticked, and Alert Style is set to Temporary.">
+</p>
+
 ## Using it
 
 - The menu bar shows a speaker icon and the percentage, for example `60%` or `60%⚡` while charging.
