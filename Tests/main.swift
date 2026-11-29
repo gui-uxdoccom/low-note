@@ -62,5 +62,29 @@ expect(product([0x57, 0x00, 0xE4]), nil, "short advertisement is ignored")
 // The request the app sends
 expect(JBLProtocol.batteryRequest, [0xAA, 0x13, 0x02, 0x00, 0x44], "battery request bytes")
 
+// Low battery alert
+func r(_ percent: Int, charging: Bool = false) -> BatteryReading {
+    BatteryReading(percent: percent, charging: charging)
+}
+
+var alert = LowBatteryAlert()
+expect(alert.threshold, 10, "alert threshold defaults to 10%")
+expect(alert.shouldNotify(for: r(60)), false, "no alert at 60%")
+expect(alert.shouldNotify(for: r(11)), false, "no alert at 11%")
+expect(alert.shouldNotify(for: r(10)), true, "alert at 10%")
+expect(alert.shouldNotify(for: r(10)), false, "no repeat at 10%")
+expect(alert.shouldNotify(for: r(7)), false, "no repeat while it keeps dropping")
+expect(alert.shouldNotify(for: r(8, charging: true)), false, "no alert while charging")
+expect(alert.shouldNotify(for: r(9)), true, "alerts again if unplugged while still low")
+expect(alert.shouldNotify(for: r(40, charging: true)), false, "no alert after charging up")
+expect(alert.shouldNotify(for: r(40)), false, "no alert at 40%")
+expect(alert.shouldNotify(for: r(5)), true, "alerts again on the next discharge")
+
+var plugged = LowBatteryAlert()
+expect(plugged.shouldNotify(for: r(3, charging: true)), false, "no alert when first seen low but charging")
+
+var startsLow = LowBatteryAlert()
+expect(startsLow.shouldNotify(for: r(4)), true, "alerts when first seen already low")
+
 print("\n\(count - failures)/\(count) passed")
 exit(failures == 0 ? 0 : 1)

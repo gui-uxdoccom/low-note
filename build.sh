@@ -7,7 +7,7 @@ APP="build/JBL Battery.app"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
-swiftc -O Sources/BatteryProtocol.swift Sources/main.swift -o "$APP/Contents/MacOS/JBLBattery"
+swiftc -O Sources/BatteryProtocol.swift Sources/LowBatteryAlert.swift Sources/main.swift -o "$APP/Contents/MacOS/JBLBattery"
 
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

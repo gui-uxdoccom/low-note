@@ -1,6 +1,6 @@
 # JBL Battery
 
-A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging.
+A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging, and warns you when it gets low.
 
 macOS does not show the battery of JBL portable speakers, and the JBL Portable app only exists for phones. This app fills that gap.
 
@@ -24,13 +24,16 @@ macOS does not show the battery of JBL portable speakers, and the JBL Portable a
 There is no ready-made download yet, because distributing a Mac app that opens without security warnings requires a paid Apple Developer account. For now you build it yourself, which takes a few seconds:
 
 ```bash
-git clone <this-repo-url>
-cd <repo-folder>
+git clone https://github.com/gui-uxdoccom/jbl-battery.git
+cd jbl-battery
 ./build.sh
 open "build/JBL Battery.app"
 ```
 
-On first launch macOS asks whether "JBL Battery" may use Bluetooth. Choose **Allow**; the app cannot read the speaker without it.
+On first launch macOS asks two things:
+
+- **Bluetooth:** choose **Allow**; the app cannot read the speaker without it.
+- **Notifications:** allow them if you want the low battery warning. The app works without it.
 
 To keep it around:
 
@@ -44,6 +47,8 @@ To keep it around:
 - Click the icon for details, **Refresh Now**, **Forget This Speaker** and **Quit**.
 - The app remembers the first supported speaker it finds, so a neighbour's speaker is ignored. Use **Forget This Speaker** to switch to a different one.
 - Readings refresh every three minutes.
+- When the speaker falls to 10% and is not charging, you get one notification. It will not repeat until the speaker has been charged.
+- If macOS is blocking the app's notifications, the menu shows **Low Battery Alerts Are Off. Open Notification Settings…**, which takes you to the place to turn them on.
 
 ## How it works
 
@@ -81,10 +86,17 @@ To add one:
 ```
 
 - [Sources/BatteryProtocol.swift](Sources/BatteryProtocol.swift): the protocol details (request bytes, reply parsing, supported models). No Bluetooth calls, so it is unit tested.
-- [Sources/main.swift](Sources/main.swift): the menu bar app and Bluetooth handling.
+- [Sources/LowBatteryAlert.swift](Sources/LowBatteryAlert.swift): the rule for when to warn about a low battery. Also unit tested.
+- [Sources/main.swift](Sources/main.swift): the menu bar app, Bluetooth handling and notifications.
 - [Tests/main.swift](Tests/main.swift): tests, including frames captured from a real Go 4.
 
 The Bluetooth part itself is not covered by automated tests; it needs a real speaker.
+
+To see the low battery notification without draining a speaker:
+
+```bash
+open "build/JBL Battery.app" --args --test-notification
+```
 
 There is no Docker setup, deployment or environment configuration: this is a native macOS app that runs only on the user's Mac and uses no secrets.
 

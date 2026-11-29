@@ -3,5 +3,5 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p build
-swiftc Sources/BatteryProtocol.swift Tests/main.swift -o build/tests
+swiftc Sources/BatteryProtocol.swift Sources/LowBatteryAlert.swift Tests/main.swift -o build/tests
 ./build/tests

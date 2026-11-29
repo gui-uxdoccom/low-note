@@ -12,6 +12,7 @@
 
 import AppKit
 import CoreBluetooth
+import UserNotifications
 
 let serviceID = CBUUID(string: JBLProtocol.serviceUUID)
 let notifyID  = CBUUID(string: JBLProtocol.notifyUUID)
@@ -22,7 +23,8 @@ let attemptTimeout: TimeInterval = 20  // give up on one reading after this
 let staleAfter: TimeInterval = 600     // no reading for this long = speaker off
 let speakerKey = "speakerID"
 
-final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPeripheralDelegate {
+final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPeripheralDelegate,
+                 UNUserNotificationCenterDelegate, NSMenuDelegate {
     var statusItem: NSStatusItem!
     var central: CBCentralManager!
     let infoItem = NSMenuItem(title: "Looking for speaker…", action: nil, keyEquivalent: "")
@@ -32,8 +34,23 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
     var busy = false
     var attempt = 0
     var lastRead: Date?
+    var lowBattery = LowBatteryAlert()
+    // Shown only while macOS is blocking this app's notifications.
+    let alertsOffItem = NSMenuItem(title: "Low Battery Alerts Are Off. Open Notification Settings…",
+                                   action: #selector(openNotificationSettings), keyEquivalent: "")
 
     func applicationDidFinishLaunching(_ n: Notification) {
+        UNUserNotificationCenter.current().delegate = self
+        // Ask once, up front, so the low battery alert can be delivered later.
+        // The app works without it; only the alert is lost.
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
+            log("notifications \(granted ? "allowed" : "not allowed")" + (error.map { ": \($0.localizedDescription)" } ?? ""))
+            self.refreshNotificationState()
+            if CommandLine.arguments.contains("--test-notification") {
+                DispatchQueue.main.async { self.notifyLowBattery(BatteryReading(percent: 10, charging: false)) }
+            }
+        }
+
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.image = NSImage(systemSymbolName: "hifispeaker.fill", accessibilityDescription: nil)
         statusItem.button?.imagePosition = .imageLeading
@@ -45,6 +62,10 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         menu.addItem(item("Refresh Now", #selector(poll), key: "r"))
         menu.addItem(item("Forget This Speaker", #selector(forgetSpeaker), key: ""))
         menu.addItem(.separator())
+        alertsOffItem.target = self
+        alertsOffItem.isHidden = true
+        menu.addItem(alertsOffItem)
+        menu.delegate = self
         menu.addItem(NSMenuItem(title: "Quit JBL Battery", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
         show(title: " –", info: "Looking for speaker…")
@@ -154,7 +175,42 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         log("battery \(reading.percent)%\(reading.charging ? " charging" : "")")
         show(title: " \(reading.percent)%" + (reading.charging ? "⚡" : ""),
              info: "\(speakerName): \(reading.percent)%" + (reading.charging ? ", charging" : ""))
+        if lowBattery.shouldNotify(for: reading) { notifyLowBattery(reading) }
         finish()
+    }
+
+    func notifyLowBattery(_ reading: BatteryReading) {
+        let content = UNMutableNotificationContent()
+        content.title = "\(speakerName) battery low"
+        content.body = "\(reading.percent)% remaining. Plug it in to keep listening."
+        content.sound = .default
+        // A fixed identifier means a newer alert replaces an older one.
+        let request = UNNotificationRequest(identifier: "low-battery", content: content, trigger: nil)
+        UNUserNotificationCenter.current().add(request) { error in
+            log("low battery notification " + (error.map { "failed: \($0.localizedDescription)" } ?? "requested"))
+        }
+    }
+
+    /// Shows or hides the "alerts are off" menu item to match macOS's setting.
+    func refreshNotificationState() {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            DispatchQueue.main.async { self.alertsOffItem.isHidden = settings.authorizationStatus != .denied }
+        }
+    }
+
+    // Re-check each time the menu opens, so the item disappears once fixed.
+    func menuWillOpen(_ menu: NSMenu) { refreshNotificationState() }
+
+    @objc func openNotificationSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    // Show the alert even if the app's menu happens to be open.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound])
     }
 
     func markStaleIfNeeded() {
