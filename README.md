@@ -118,4 +118,4 @@ The battery request and reply format were documented by the [hudsonbrendon/jbl-c
 
 ## License
 
-No license has been chosen yet. Until one is added, the code is published for reading only and all rights are reserved.
+[MIT](LICENSE). Anyone may use, copy, change and share this code, including commercially, as long as the copyright notice is kept. It comes with no warranty.

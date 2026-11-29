@@ -53,8 +53,9 @@ expect(JBLProtocol.batteryReading(fromNotification: padded.dropFirst(2)),
        BatteryReading(percent: 60, charging: true), "works on a Data slice")
 
 // Advertisements
-expect(product([0x57, 0x00, 0xE4, 0x20, 0x01, 0xB0, 0x47, 0x3E, 0x4E, 0x05, 0x09, 0x00]), "JBL Go 4",
-       "captured: Go 4 advertisement")
+// Trailing device-specific bytes are zeroed; only the first four matter here.
+expect(product([0x57, 0x00, 0xE4, 0x20, 0x01, 0xB0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]), "JBL Go 4",
+       "Go 4 advertisement")
 expect(product([0x57, 0x00, 0x40, 0x20, 0x01, 0x74, 0x00, 0x00]), nil, "unsupported Harman product is ignored")
 expect(product([0x4C, 0x00, 0xE4, 0x20]), nil, "other manufacturer is ignored")
 expect(product([0x57, 0x00, 0xE4]), nil, "short advertisement is ignored")
