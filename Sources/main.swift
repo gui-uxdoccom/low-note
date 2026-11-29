@@ -50,7 +50,7 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "hifispeaker.fill", accessibilityDescription: nil)
+        statusItem.button?.image = MenuBarIcon.image(level: nil)
         statusItem.button?.imagePosition = .imageLeading
 
         let menu = NSMenu()
@@ -178,7 +178,7 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         guard let value = ch.value, let reading = JBLProtocol.batteryReading(fromNotification: value) else { return }
         lastRead = Date()
         log("battery \(reading.percent)%\(reading.charging ? " charging" : "")")
-        show(title: " \(reading.percent)%" + (reading.charging ? "⚡" : ""),
+        show(level: reading.percent, title: " \(reading.percent)%" + (reading.charging ? "⚡" : ""),
              info: "\(speakerName): \(reading.percent)%" + (reading.charging ? ", charging" : ""))
         if lowBattery.shouldNotify(for: reading) { notifyLowBattery(reading) }
         finish()
@@ -272,7 +272,10 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         if Date().timeIntervalSince(t) > staleAfter { show(title: " –", info: "Speaker off or out of range") }
     }
 
-    func show(title: String, info: String) {
+    /// Updates the menu bar item. `level` drives the icon's meter; leave it
+    /// nil when there is no current reading, and the meter is drawn empty.
+    func show(level: Int? = nil, title: String, info: String) {
+        statusItem.button?.image = MenuBarIcon.image(level: level)
         statusItem.button?.title = title
         statusItem.button?.toolTip = info
         // VoiceOver reads this instead of the icon plus "⚡".

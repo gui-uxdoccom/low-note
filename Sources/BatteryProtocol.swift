@@ -48,3 +48,10 @@ enum JBLProtocol {
         return BatteryReading(percent: min(Int(value & 0x7f), 100), charging: value & 0x80 != 0)
     }
 }
+
+/// How full the menu bar gauge should be for a battery level: 0.0 to 1.0, or
+/// nil when the level is unknown. Out-of-range levels are clamped.
+func gaugeFraction(forLevel level: Int?) -> Double? {
+    guard let level else { return nil }
+    return Double(min(max(level, 0), 100)) / 100
+}

@@ -87,5 +87,13 @@ expect(plugged.shouldNotify(for: r(3, charging: true)), false, "no alert when fi
 var startsLow = LowBatteryAlert()
 expect(startsLow.shouldNotify(for: r(4)), true, "alerts when first seen already low")
 
+// Menu bar meter
+expect(gaugeFraction(forLevel: nil), nil, "meter is empty when the level is unknown")
+expect(gaugeFraction(forLevel: 0), 0.0, "meter at 0%")
+expect(gaugeFraction(forLevel: 45), 0.45, "meter at 45%")
+expect(gaugeFraction(forLevel: 100), 1.0, "meter at 100%")
+expect(gaugeFraction(forLevel: 140), 1.0, "meter never overfills")
+expect(gaugeFraction(forLevel: -5), 0.0, "meter never goes below empty")
+
 print("\n\(count - failures)/\(count) passed")
 exit(failures == 0 ? 0 : 1)

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The menu bar icon now shows the battery level: a speaker with a level meter beside it that fills as the battery charges.
 - Troubleshooting screenshot showing where to switch on notifications in System Settings.
 
 ## [0.6.0] - 2026-11-29

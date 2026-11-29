@@ -8,7 +8,7 @@ APP="build/Low Note.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-swiftc -O Sources/BatteryProtocol.swift Sources/LowBatteryAlert.swift Sources/main.swift -o "$APP/Contents/MacOS/LowNote"
+swiftc -O Sources/BatteryProtocol.swift Sources/LowBatteryAlert.swift Sources/MenuBarIcon.swift Sources/main.swift -o "$APP/Contents/MacOS/LowNote"
 
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

@@ -113,7 +113,7 @@ To turn the low battery warning on after the first launch, open **System Setting
 
 ## Using it
 
-- The menu bar shows a speaker icon and the percentage, for example `60%` or `60%⚡` while charging.
+- The menu bar shows a speaker icon with a small level meter beside it, plus the percentage, for example `60%` or `60%⚡` while charging. The meter fills from the bottom as the battery charges.
 - A dash (`–`) means the speaker is off, out of range, or has not answered yet.
 - Click the icon for details, **Refresh Now**, **Forget This Speaker** and **Quit**.
 - The app remembers the first supported speaker it finds, so a neighbour's speaker is ignored. Use **Forget This Speaker** to switch to a different one.
@@ -159,6 +159,7 @@ To add one:
 
 - [Sources/BatteryProtocol.swift](Sources/BatteryProtocol.swift): the protocol details (request bytes, reply parsing, supported models). No Bluetooth calls, so it is unit tested.
 - [Sources/LowBatteryAlert.swift](Sources/LowBatteryAlert.swift): the rule for when to warn about a low battery. Also unit tested.
+- [Sources/MenuBarIcon.swift](Sources/MenuBarIcon.swift): draws the menu bar icon and its level meter. To check a design change by eye, build and run [Scripts/icon-preview/main.swift](Scripts/icon-preview/main.swift); the command is at the top of that file.
 - [Sources/main.swift](Sources/main.swift): the menu bar app, Bluetooth handling and notifications.
 - [Tests/main.swift](Tests/main.swift): tests, including frames captured from a real Go 4.
 
