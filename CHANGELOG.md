@@ -4,11 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] - 2026-11-29
+
+### Changed
+
+- The app is now called **Low Note** (formerly JBL Battery), so the name no longer uses JBL's trademark. The repo moved to `gui-uxdoccom/low-note`.
+- The bundle ID is now `io.github.gui-uxdoccom.low-note`. If you built an earlier version, delete the old "JBL Battery" app; macOS will ask for the Bluetooth and notification permissions once more.
 
 ### Added
 
-- Project website at https://gui-uxdoccom.github.io/jbl-battery/, with an interactive demo of the menu bar item and the low battery alert.
+- Project website at https://gui-uxdoccom.github.io/low-note/, which tells the story of a day on battery as you scroll.
 
 ## [0.4.0] - 2026-11-29
 

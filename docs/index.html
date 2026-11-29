@@ -3,69 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JBL Battery: your speaker's battery in the Mac menu bar</title>
-<meta name="description" content="A small, free macOS menu bar app that shows your JBL speaker's battery level and warns you at 10%, before it cuts out.">
-<meta property="og:title" content="JBL Battery">
-<meta property="og:description" content="Your JBL speaker's battery in the Mac menu bar, with a warning at 10%.">
-<meta property="og:image" content="https://gui-uxdoccom.github.io/jbl-battery/icon.png">
+<title>Low Note: your JBL speaker's battery in the Mac menu bar</title>
+<meta name="description" content="Low Note is a small, free macOS menu bar app that shows your JBL speaker's battery level and sends a note at 10%, before it cuts out.">
+<meta property="og:title" content="Low Note">
+<meta property="og:description" content="Your JBL speaker's battery in the Mac menu bar, with a note before it runs out.">
+<meta property="og:image" content="https://gui-uxdoccom.github.io/low-note/icon.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  /* Palette comes from the app icon: navy cabinet shadow, slate blue, the
-     speaker's off-white, and the green of a charged battery. */
+  /* Palette: the navy, off-white and charge green of the app icon, plus a hot
+     pink that only appears when the battery is nearly gone. */
   :root {
     --navy: #18203a;
+    --navy-deep: #10162b;
     --slate: #3d4f7c;
     --paper: #f3f5fa;
     --paper-deep: #e4e8f2;
     --ink-soft: #46506b;
     --link: #2644b8;
     --charge: #34c759;
-    --warn: #e0a100;
-    --low: #d63a2f;
+    --warn: #ffc53d;
+    --low: #ff4f8b;
     --bar-height: 2rem;
+    /* Rounded system type: on a Mac this is SF Rounded, a close cousin of the
+       menu bar's own typeface, with the soft corners of a speaker and a battery. */
+    --display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    /* Set from JavaScript as the page scrolls. */
+    --scroll: 0;
+    --level: 82;
+    --amp: 1;
+    --dusk: 0;
   }
 
   * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-height) + 1rem); }
-
+  html { scroll-padding-top: calc(var(--bar-height) + 1rem); }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--navy);
-    /* The audience is Mac users, so the system face is San Francisco: the same
-       type the real menu bar uses. */
     font: 1.125rem/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-
   a { color: var(--link); text-underline-offset: 0.18em; }
   a:hover { text-decoration-thickness: 2px; }
-
   :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible, .menubar :focus-visible { outline-color: var(--paper); }
 
-  .skip {
-    position: absolute; left: -999px; top: 0; z-index: 30;
-    background: var(--paper); padding: 0.5rem 1rem;
-  }
+  .skip { position: absolute; left: -999px; top: 0; z-index: 40; background: var(--paper); padding: 0.5rem 1rem; }
   .skip:focus { left: 0.5rem; top: 2.5rem; }
 
-  /* ---------- The menu bar: it is the page's navigation and the demo's display ---------- */
+  /* ---------- Menu bar: the site's navigation, and the story's live readout ---------- */
   .menubar {
-    position: sticky; top: 0; z-index: 20;
+    position: sticky; top: 0; z-index: 30;
     height: var(--bar-height);
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: 0 0.9rem;
-    background: var(--navy);
-    color: var(--paper);
+    background: var(--navy-deep); color: var(--paper);
     font-size: 0.875rem; line-height: 1;
   }
   .menubar nav { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
   .menubar a { color: inherit; text-decoration: none; white-space: nowrap; }
   .menubar a:hover { text-decoration: underline; }
   .menubar .app-name { font-weight: 700; }
-  .menubar :focus-visible { outline-color: var(--paper); }
   .menubar .status { display: flex; align-items: center; gap: 1rem; white-space: nowrap; }
   .menubar .item {
     display: inline-flex; align-items: center; gap: 0.35rem;
@@ -75,124 +74,156 @@
   }
   .menubar svg { width: 0.8rem; height: 1rem; display: block; }
 
-  /* ---------- Layout ---------- */
-  main { padding: 0 1.25rem; }
-  .column { max-width: 42rem; margin: 0 auto; }
-  .wide { max-width: 54rem; margin: 0 auto; }
-
-  h1 {
-    font-size: clamp(2.5rem, 7.2vw, 4.5rem);
-    line-height: 1.02; letter-spacing: -0.035em; font-weight: 750;
-    margin: 0 0 1.25rem; max-width: 13ch;
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: calc(100svh - var(--bar-height));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 5rem clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 7vh, 5rem);
+    background: var(--navy); color: var(--paper);
   }
-  h2 {
-    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
-    line-height: 1.15; letter-spacing: -0.02em; font-weight: 700;
-    margin: 0 0 1rem;
+  .hero h1 {
+    position: relative; margin: 0 0 clamp(1.25rem, 3vh, 2.25rem);
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(5.5rem, 23vw, 19rem);
+    line-height: 0.8; letter-spacing: -0.055em;
   }
-  p { margin: 0 0 1.1rem; max-width: 62ch; }
-  .lead { font-size: clamp(1.2rem, 2.4vw, 1.4rem); line-height: 1.45; color: var(--ink-soft); max-width: 34ch; }
-
-  .hero { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4rem); }
-  .hero-grid { display: grid; gap: 2.5rem; align-items: end; }
-  @media (min-width: 52rem) { .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; } }
-
-  section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
-  section + section { border-top: 1px solid var(--paper-deep); }
-
-  /* ---------- The demo: a battery you can drain ---------- */
-  .demo-label { font-weight: 650; margin: 0 0 0.9rem; }
-  .battery { position: relative; display: flex; align-items: center; gap: 0.5rem; max-width: 26rem; }
-  .battery-shell {
-    position: relative; flex: 1; height: clamp(5.5rem, 16vw, 7.5rem);
-    border: 0.55rem solid var(--navy); border-radius: 1.6rem;
-    background: var(--paper); padding: 0.55rem; overflow: hidden;
+  .hero h1 span { display: block; will-change: transform; }
+  .hero .lead {
+    position: relative; margin: 0; max-width: 24ch;
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.25;
   }
-  .battery-fill {
-    height: 100%; width: calc(var(--level) * 1%); min-width: 0.6rem;
-    background: var(--fill, var(--charge)); border-radius: 0.6rem;
-  }
-  .battery-nub { width: 0.75rem; height: 2.4rem; background: var(--navy); border-radius: 0.3rem; }
-  .battery-readout {
-    position: absolute; inset: 0; display: grid; place-items: center;
-    font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 750; letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums; pointer-events: none;
-  }
-  /* The real control is a native range input laid over the battery, so it
-     works with a mouse, touch and the arrow keys. */
-  .battery input[type="range"] {
-    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
-    opacity: 0; cursor: ew-resize;
-  }
-  .battery:focus-within .battery-shell { outline: 3px solid var(--link); outline-offset: 4px; }
+  .hero .actions { position: relative; display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+  .hero .actions a:not(.button) { color: var(--paper); }
+  .hero .hint { position: relative; margin: 2.25rem 0 0; font-size: 1rem; color: #b9c2dc; }
 
-  .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1rem; }
-  .toggle { display: inline-flex; align-items: center; gap: 0.55rem; cursor: pointer; }
-  .toggle input { width: 1.25rem; height: 1.25rem; accent-color: var(--navy); }
-  .demo-state { color: var(--ink-soft); margin: 0; }
+  .button {
+    display: inline-block; padding: 0.85rem 1.4rem; border-radius: 999px;
+    background: var(--charge); color: var(--navy-deep); font-weight: 700; text-decoration: none;
+  }
+  .button:hover { background: #5ad97a; }
+  .button.dark { background: var(--navy); color: var(--paper); }
+  .button.dark:hover { background: var(--slate); }
 
-  /* ---------- The notification the demo triggers ---------- */
+  /* The woofer: concentric rings, with a cone that thumps. */
+  .woofer {
+    position: absolute; border-radius: 50%; aspect-ratio: 1;
+    background: radial-gradient(circle, #222c50 0 58%, #2d3a66 58.5% 63%, #131a31 63.5% 71%, #34416f 71.5% 74%, #1b2340 74.5% 100%);
+    box-shadow: 0 0 0 0.9vmin #26315a, 0 3vmin 8vmin rgba(0, 0, 0, 0.45);
+  }
+  .woofer .cone {
+    position: absolute; inset: 21%; border-radius: 50%;
+    background: radial-gradient(circle, #0d1326 0 27%, #2a3660 27.5% 31%, #1a2242 31.5% 100%);
+  }
+  .hero .woofer { width: min(86vmin, 50rem); right: -14vmin; top: 4vh; will-change: transform; }
+
+  .dot { position: absolute; border-radius: 50%; will-change: transform; }
+
+  /* ---------- A day on battery ---------- */
+  .day { position: relative; background: var(--navy); color: var(--paper); }
+  .stage { position: relative; padding: 3.5rem clamp(1.25rem, 5vw, 4rem); overflow: hidden; }
+  .stage h2 {
+    font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 0 0 1.5rem; color: #b9c2dc;
+  }
+  .dusk { position: absolute; inset: 0; background: #4a0f35; opacity: var(--dusk); pointer-events: none; }
+  .stage .woofer { width: min(120vmin, 70rem); left: 50%; top: 50%; margin: calc(min(120vmin, 70rem) / -2) 0 0 calc(min(120vmin, 70rem) / -2); opacity: 0.55; display: none; }
+
+  .moments { position: relative; list-style: none; margin: 0; padding: 0; }
+  .moments li { margin: 0 0 1.75rem; max-width: 30ch; }
+  .moments .time { display: block; font-size: 1.05rem; font-weight: 600; color: #b9c2dc; font-variant-numeric: tabular-nums; }
+  .moments .what {
+    display: block; font-family: var(--display); font-weight: 800;
+    font-size: clamp(1.7rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.035em;
+  }
+  .moments .lvl { display: block; margin-top: 0.3rem; font-weight: 600; }
+
+  .bigbattery { position: relative; display: none; align-items: center; gap: 0.6rem; width: min(46rem, 100%); }
+  .bigbattery .shell {
+    position: relative; flex: 1; height: clamp(5.5rem, 15vh, 8.5rem);
+    border: 0.6rem solid var(--paper); border-radius: 1.9rem; padding: 0.6rem; overflow: hidden;
+  }
+  .bigbattery .fill { height: 100%; width: calc(var(--level) * 1%); min-width: 0.7rem; background: var(--fill, var(--charge)); border-radius: 0.75rem; }
+  .bigbattery .nub { width: 0.85rem; height: 2.8rem; background: var(--paper); border-radius: 0.35rem; }
+  .bigbattery .readout {
+    flex: none; min-width: 4.6ch; margin-left: 0.4rem;
+    font-family: var(--display); font-weight: 900; font-size: clamp(2rem, 6.5vw, 3.6rem); letter-spacing: -0.03em;
+    line-height: 1; font-variant-numeric: tabular-nums; color: var(--paper);
+  }
+
   .notification {
-    position: fixed; z-index: 25;
-    top: calc(var(--bar-height) + 0.6rem); right: 0.75rem;
-    width: min(22.5rem, calc(100vw - 1.5rem));
-    display: flex; gap: 0.8rem; align-items: center;
-    padding: 0.85rem 0.9rem;
-    background: rgba(24, 32, 58, 0.94); color: var(--paper);
-    border-radius: 1.1rem;
-    box-shadow: 0 0.9rem 2.2rem rgba(24, 32, 58, 0.32);
+    position: relative; display: flex; gap: 0.8rem; align-items: center;
+    width: min(22.5rem, 100%); margin-top: 0.5rem; padding: 0.85rem 0.95rem;
+    background: rgba(243, 245, 250, 0.96); color: var(--navy);
+    border-radius: 1.1rem; box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, 0.4);
     font-size: 0.9375rem; line-height: 1.35;
-    transform: translateX(calc(100% + 1.5rem));
-    visibility: hidden;
-    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s 0.4s;
   }
-  .notification.is-shown { transform: none; visibility: visible; transition-delay: 0s; }
   .notification img { width: 2.6rem; height: 2.6rem; flex: none; }
   .notification strong { display: block; }
-  .notification button {
-    margin-left: auto; flex: none; width: 2rem; height: 2rem;
-    border: 0; border-radius: 50%; background: rgba(243, 245, 250, 0.16);
-    color: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer;
-  }
-  .notification button:focus-visible { outline-color: var(--paper); }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .notification { transition: none; }
-  }
 
-  /* ---------- Actions ---------- */
-  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; margin: 1.75rem 0 1rem; }
-  .button {
-    display: inline-block; padding: 0.8rem 1.35rem; border-radius: 0.75rem;
-    background: var(--navy); color: var(--paper); font-weight: 650; text-decoration: none;
+  /* ---------- Motion: only when the visitor has not asked for less of it ---------- */
+  .motion .day { height: 480vh; }
+  .motion .stage {
+    position: sticky; top: var(--bar-height);
+    height: calc(100svh - var(--bar-height));
+    display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 5vh, 3rem);
+    padding-top: 2rem; padding-bottom: 2rem;
   }
-  .button:hover { background: var(--slate); }
+  .motion .stage h2 { margin: 0; }
+  .motion .stage .woofer { display: block; }
+  .motion .stage .woofer .cone { transform: scale(calc(1 + 0.05 * var(--amp))); }
+  .motion .bigbattery { display: flex; }
+  .motion .moments { height: clamp(10rem, 30vh, 16rem); }
+  .motion .moments li {
+    position: absolute; left: 0; bottom: 0; margin: 0; max-width: min(100%, 26ch);
+    opacity: 0; transform: translateY(2.2rem);
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .motion .moments li.is-active { opacity: 1; transform: none; }
+  .motion .moments .lvl { display: none; }
+  .motion .notification {
+    position: absolute; top: 1rem; right: clamp(0.75rem, 3vw, 2rem); margin: 0;
+    transform: translateX(calc(100% + 3rem)); visibility: hidden;
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s 0.5s;
+  }
+  .motion .notification.is-shown { transform: none; visibility: visible; transition-delay: 0s; }
+
+  .motion .hero .woofer { transform: translate3d(0, calc(var(--scroll) * 0.32px), 0) rotate(calc(var(--scroll) * 0.04deg)); }
+  .motion .hero h1 .w1 { transform: translate3d(calc(var(--scroll) * -0.22px), 0, 0); }
+  .motion .hero h1 .w2 { transform: translate3d(calc(var(--scroll) * 0.3px), 0, 0); }
+  .motion .dot { transform: translate3d(0, calc(var(--scroll) * var(--speed) * 1px), 0); }
+  .motion .cone { animation: thump 0.46s ease-in-out infinite alternate; }
+  .motion .stage .cone { animation: none; transition: transform 0.2s ease-out; }
+  @keyframes thump { from { transform: scale(1); } to { transform: scale(1.045); } }
+
+  /* ---------- Reading sections ---------- */
+  .reading { padding: 0 clamp(1.25rem, 5vw, 4rem); }
+  .reading section { max-width: 42rem; margin: 0 auto; padding: clamp(3rem, 8vw, 5rem) 0; }
+  .reading section + section { border-top: 1px solid var(--paper-deep); }
+  .reading h2 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(1.9rem, 4.6vw, 2.9rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.1rem;
+  }
+  p { margin: 0 0 1.1rem; max-width: 62ch; }
   .fineprint { font-size: 0.95rem; color: var(--ink-soft); }
-
-  /* ---------- Content ---------- */
-  figure { margin: 2rem 0 0; }
-  figure img { display: block; max-width: 100%; height: auto; border-radius: 0.9rem; }
-  figcaption { font-size: 0.95rem; color: var(--ink-soft); margin-top: 0.6rem; }
-
   ol.steps { margin: 0 0 1.5rem; padding-left: 1.4rem; max-width: 62ch; }
   ol.steps li { margin-bottom: 0.55rem; padding-left: 0.3rem; }
   ol.steps li::marker { font-weight: 700; }
-
+  ul.plain { margin: 0 0 1.25rem; padding-left: 1.2rem; max-width: 62ch; }
+  ul.plain li { margin-bottom: 0.5rem; }
   table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1.25rem; }
   th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--paper-deep); }
   th { font-weight: 650; width: 44%; }
   thead th { font-size: 0.95rem; color: var(--ink-soft); font-weight: 600; }
 
-  ul.plain { margin: 0 0 1.25rem; padding-left: 1.2rem; max-width: 62ch; }
-  ul.plain li { margin-bottom: 0.5rem; }
-
-  footer { padding: 2.5rem 1.25rem 3.5rem; border-top: 1px solid var(--paper-deep); font-size: 0.95rem; color: var(--ink-soft); }
-  footer p { max-width: 70ch; }
+  footer { padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 3.5rem; background: var(--navy); color: #c9d1e6; font-size: 0.95rem; }
+  footer div { max-width: 42rem; margin: 0 auto; }
+  footer a { color: var(--paper); }
 
   @media (max-width: 30rem) {
     .menubar .optional { display: none; }
     .menubar nav { gap: 0.85rem; }
-    /* Stack each table row so the status sits under the speaker name. */
     table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     table tr { display: block; padding: 0.8rem 0; border-bottom: 1px solid var(--paper-deep); }
     table th, table td { display: block; width: auto; padding: 0; border: 0; }
@@ -201,81 +232,78 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#install">Skip to install</a>
 
 <header class="menubar">
   <nav aria-label="Site">
-    <a class="app-name" href="#top">JBL Battery</a>
+    <a class="app-name" href="#top">Low Note</a>
     <a href="#install">Install</a>
     <a class="optional" href="#speakers">Speakers</a>
-    <a href="https://github.com/gui-uxdoccom/jbl-battery">GitHub</a>
+    <a href="https://github.com/gui-uxdoccom/low-note">GitHub</a>
   </nav>
-  <!-- Decorative mirror of the demo below; the demo itself carries the accessible state. -->
+  <!-- Decorative: mirrors the battery in the story below. -->
   <div class="status" aria-hidden="true">
     <span class="item">
       <svg viewBox="0 0 16 20" fill="currentColor"><path fill-rule="evenodd" d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Zm5 2.6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Zm0 2.3a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z"/></svg>
-      <span id="bar-level">45%</span>
+      <span id="bar-level">82%</span>
     </span>
-    <span class="optional" id="bar-clock">Mon 9:41 AM</span>
+    <span class="optional" id="bar-clock">Mon 9:00 AM</span>
   </div>
 </header>
 
-<div class="notification" id="notification" role="status" aria-live="polite">
-  <img src="icon.png" alt="">
-  <div>
-    <strong>JBL Go 4 battery low</strong>
-    <span id="notification-level">10</span>% remaining. Plug it in to keep listening.
-  </div>
-  <button type="button" id="notification-close" aria-label="Dismiss notification">×</button>
-</div>
+<main>
+  <div class="hero on-dark" id="top">
+    <div class="woofer" aria-hidden="true"><div class="cone"></div></div>
+    <span class="dot" aria-hidden="true" style="--speed:-0.55; width:1.1rem; height:1.1rem; left:9%; top:20%; background:var(--charge)"></span>
+    <span class="dot" aria-hidden="true" style="--speed:-0.9; width:0.6rem; height:0.6rem; left:38%; top:12%; background:var(--paper)"></span>
+    <span class="dot" aria-hidden="true" style="--speed:-0.3; width:2.2rem; height:2.2rem; left:54%; top:36%; background:var(--low)"></span>
+    <span class="dot" aria-hidden="true" style="--speed:-1.2; width:0.8rem; height:0.8rem; left:23%; top:44%; background:var(--warn)"></span>
 
-<main id="main">
-  <div class="hero wide" id="top">
-    <div class="hero-grid">
-      <div>
-        <h1>See your JBL speaker's battery from your Mac</h1>
-        <p class="lead">JBL Battery is a small menu bar app. It shows the charge and warns you at 10%, before the speaker cuts out in the middle of a meeting.</p>
-        <div class="actions">
-          <a class="button" href="#install">How to install</a>
-          <a href="https://github.com/gui-uxdoccom/jbl-battery">View the code on GitHub</a>
-        </div>
-        <p class="fineprint">Free and open source. Needs macOS 12 or later. Works with the JBL Go 4 today.</p>
+    <h1><span class="w1">Low</span><span class="w2">Note</span></h1>
+    <p class="lead">Your JBL speaker's battery in the Mac menu bar, with a note before it runs out.</p>
+    <div class="actions">
+      <a class="button" href="#install">How to install</a>
+      <a href="https://github.com/gui-uxdoccom/low-note">View the code on GitHub</a>
+    </div>
+    <p class="hint">Free and open source. Scroll down to spend a day on battery.</p>
+  </div>
+
+  <div class="day on-dark" id="day">
+    <div class="stage">
+      <div class="dusk" aria-hidden="true"></div>
+      <div class="woofer" aria-hidden="true"><div class="cone"></div></div>
+
+      <h2>A day on battery</h2>
+      <ol class="moments" id="moments">
+        <li><span class="time">9:00 am</span><span class="what">First call of the day. Speaker on.</span><span class="lvl">Battery at 82%.</span></li>
+        <li><span class="time">11:30 am</span><span class="what">Client call. Still going strong.</span><span class="lvl">Battery at 58%.</span></li>
+        <li><span class="time">2:00 pm</span><span class="what">Workshop. You stopped thinking about it hours ago.</span><span class="lvl">Battery at 34%.</span></li>
+        <li><span class="time">4:40 pm</span><span class="what">One more meeting. This is when it used to die.</span><span class="lvl">Battery at 10%. Low Note sends one alert.</span></li>
+        <li><span class="time">4:41 pm</span><span class="what">Plugged in. The call carries on.</span><span class="lvl">Charging.</span></li>
+      </ol>
+
+      <div class="bigbattery" aria-hidden="true">
+        <div class="shell"><div class="fill"></div></div>
+        <div class="nub"></div>
+        <div class="readout" id="readout">82%</div>
       </div>
 
-      <div>
-        <p class="demo-label" id="demo-label">Try it: drag the battery down to 10%</p>
-        <div class="battery" id="battery" style="--level: 45">
-          <div class="battery-shell">
-            <div class="battery-fill"></div>
-            <div class="battery-readout" id="readout" aria-hidden="true">45%</div>
-          </div>
-          <div class="battery-nub"></div>
-          <input type="range" id="level" min="0" max="100" step="1" value="45"
-                 aria-labelledby="demo-label" aria-valuetext="45%, on battery">
-        </div>
-        <div class="demo-controls">
-          <label class="toggle"><input type="checkbox" id="charging"> Plugged in</label>
-          <p class="demo-state" id="demo-state">On battery. The menu bar above shows 45%.</p>
-        </div>
+      <div class="notification" id="notification" aria-hidden="true">
+        <img src="icon.png" alt="">
+        <div><strong>JBL Go 4 battery low</strong>10% remaining. Plug it in to keep listening.</div>
       </div>
     </div>
   </div>
 
-  <section>
-    <div class="column">
+  <div class="reading">
+    <section>
       <h2>Why I made it</h2>
       <p>I keep a JBL speaker connected to my Mac and use it every day, including for meetings. I never knew when it was about to run out of battery.</p>
       <p>macOS shows nothing for it, and the JBL Portable app only exists for phones. The first sign of a low battery was the speaker going quiet in the middle of a call.</p>
-      <p>Now the level sits in the menu bar, and a notification arrives at 10% while there is still time to plug it in.</p>
-      <figure>
-        <img src="screenshot-menu.png" width="470" height="400" alt="The app on a real Mac: the menu bar shows a speaker icon and 60%. The open menu reads JBL Go 4: 60%, Last read 2:18 PM, Refresh Now, Forget This Speaker, Quit JBL Battery.">
-        <figcaption>The real app. Readings refresh every three minutes.</figcaption>
-      </figure>
-    </div>
-  </section>
+      <p>Low Note puts the level in the menu bar and sends one notification at 10%, while there is still time to plug it in.</p>
+    </section>
 
-  <section id="install">
-    <div class="column">
+    <section id="install">
       <h2>Install it in about five minutes</h2>
       <p>There is no one-click download yet. A Mac app that opens without security warnings needs paid Apple signing, so for now you build the app on your own Mac. You paste four commands into Terminal; no coding needed.</p>
       <ol class="steps">
@@ -284,13 +312,11 @@
         <li>Build the app.</li>
         <li>Open it, then allow Bluetooth and notifications.</li>
       </ol>
-      <p><a class="button" href="https://github.com/gui-uxdoccom/jbl-battery#install-step-by-step">Open the step-by-step guide</a></p>
-      <p class="fineprint">The guide has every command, screenshots of the two permission prompts, and what to do if something does not work.</p>
-    </div>
-  </section>
+      <p><a class="button dark" href="https://github.com/gui-uxdoccom/low-note#install-step-by-step">Open the step-by-step guide</a></p>
+      <p class="fineprint">The guide has every command, screenshots of the two permission prompts, and what to do if something does not work. Needs macOS 12 or later.</p>
+    </section>
 
-  <section id="speakers">
-    <div class="column">
+    <section id="speakers">
       <h2>Which speakers work</h2>
       <table>
         <thead><tr><th scope="col">Speaker</th><th scope="col">Status</th></tr></thead>
@@ -300,12 +326,10 @@
           <tr><th scope="row">JBL headphones and earbuds</th><td>Not supported. They work differently.</td></tr>
         </tbody>
       </table>
-      <p>Have a different JBL speaker? You can help add it. <a href="https://github.com/gui-uxdoccom/jbl-battery#adding-a-speaker-model">See how to confirm your model</a>.</p>
-    </div>
-  </section>
+      <p>Have a different JBL speaker? You can help add it. <a href="https://github.com/gui-uxdoccom/low-note#adding-a-speaker-model">See how to confirm your model</a>.</p>
+    </section>
 
-  <section>
-    <div class="column">
+    <section>
       <h2>What it does on your Mac</h2>
       <ul class="plain">
         <li>Connects to your speaker over Bluetooth for about a second, every three minutes, to ask for the battery level.</li>
@@ -314,86 +338,86 @@
         <li>Stores one setting: which speaker to follow.</li>
         <li>Is open source, so anyone can read exactly what it does.</li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <div class="column">
-    <p>JBL Battery is an unofficial project. It is not affiliated with, endorsed by, or supported by JBL or Harman. "JBL" is a trademark of Harman International Industries. The app relies on undocumented behaviour that a firmware update could change.</p>
-    <p>Released under the <a href="https://github.com/gui-uxdoccom/jbl-battery/blob/main/LICENSE">MIT license</a>. <a href="https://github.com/gui-uxdoccom/jbl-battery/releases">Release notes</a>.</p>
+<footer class="on-dark">
+  <div>
+    <p>Low Note is an unofficial project. It is not affiliated with, endorsed by, or supported by JBL or Harman. "JBL" is a trademark of Harman International Industries. The app relies on undocumented behaviour that a firmware update could change.</p>
+    <p>Released under the <a href="https://github.com/gui-uxdoccom/low-note/blob/main/LICENSE">MIT license</a>. <a href="https://github.com/gui-uxdoccom/low-note/releases">Release notes</a>.</p>
   </div>
 </footer>
 
 <script>
-  // The demo follows the same rule as the app: one alert when the battery
-  // reaches 10% while not charging, and no repeat until it has been charged
-  // or has risen above 10%.
   (function () {
-    var slider = document.getElementById('level');
-    var charging = document.getElementById('charging');
-    var battery = document.getElementById('battery');
+    var root = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Without motion the story is a plain list: every moment visible, nothing pinned.
+    if (reduce.matches) return;
+    root.classList.add('motion');
+
+    var day = document.getElementById('day');
+    var stage = day.querySelector('.stage');
+    var moments = document.querySelectorAll('#moments li');
     var readout = document.getElementById('readout');
     var barLevel = document.getElementById('bar-level');
-    var state = document.getElementById('demo-state');
+    var barClock = document.getElementById('bar-clock');
     var notification = document.getElementById('notification');
-    var armed = true;
 
-    function update() {
-      var level = Number(slider.value);
-      var plugged = charging.checked;
-      var low = level <= 10;
+    // The day, as progress through the pinned section (0 to 1):
+    // [progress, battery level]. It holds at 10% for the alert, then charges.
+    var curve = [[0, 82], [0.2, 70], [0.42, 46], [0.62, 22], [0.72, 10], [0.86, 10], [1, 17]];
+    var starts = [0, 0.2, 0.42, 0.62, 0.86];
+    var clocks = ['9:00 AM', '11:30 AM', '2:00 PM', '4:40 PM', '4:41 PM'];
+    var day3 = new Date().toLocaleDateString('en-US', { weekday: 'short' });
 
-      battery.style.setProperty('--level', level);
-      battery.style.setProperty('--fill', low ? 'var(--low)' : level <= 20 ? 'var(--warn)' : 'var(--charge)');
-      readout.textContent = level + '%' + (plugged ? ' ⚡' : '');
-      barLevel.textContent = level + '%' + (plugged ? '⚡' : '');
-      slider.setAttribute('aria-valuetext', level + '%, ' + (plugged ? 'charging' : 'on battery'));
-
-      if (plugged) {
-        state.textContent = 'Charging. The menu bar above shows ' + level + '% with a bolt.';
-      } else if (low) {
-        state.textContent = 'Low battery. The app has sent its one alert.';
-      } else {
-        state.textContent = 'On battery. The menu bar above shows ' + level + '%.';
+    function levelAt(p) {
+      for (var i = 1; i < curve.length; i++) {
+        if (p <= curve[i][0]) {
+          var a = curve[i - 1], b = curve[i];
+          return a[1] + (b[1] - a[1]) * ((p - a[0]) / (b[0] - a[0]));
+        }
       }
-
-      if (plugged || !low) {
-        armed = true;
-        hideNotification();
-      } else if (armed) {
-        armed = false;
-        document.getElementById('notification-level').textContent = level;
-        notification.classList.add('is-shown');
-        // Like a real banner, it leaves by itself after a few seconds.
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(hideNotification, 7000);
-      }
+      return curve[curve.length - 1][1];
     }
 
-    var hideTimer;
-    function hideNotification() {
-      clearTimeout(hideTimer);
-      notification.classList.remove('is-shown');
+    var ticking = false;
+    function render() {
+      ticking = false;
+      var y = window.scrollY;
+      // Hero parallax only needs the first screen or so.
+      if (y < window.innerHeight * 1.5) root.style.setProperty('--scroll', y.toFixed(1));
+
+      var total = day.offsetHeight - stage.offsetHeight;
+      var p = Math.min(1, Math.max(0, -day.getBoundingClientRect().top / total));
+      var level = Math.round(levelAt(p));
+      var charging = p > 0.86;
+      var low = level <= 12 && !charging;
+
+      stage.style.setProperty('--level', level);
+      stage.style.setProperty('--amp', charging ? 1 : (level / 82).toFixed(3));
+      stage.style.setProperty('--dusk', charging ? 0 : Math.min(0.9, (1 - level / 82) * 1.05).toFixed(3));
+      stage.style.setProperty('--fill', charging ? 'var(--charge)' : low ? 'var(--low)' : level <= 34 ? 'var(--warn)' : 'var(--charge)');
+
+      var text = level + '%' + (charging ? ' ⚡' : '');
+      readout.textContent = text;
+      barLevel.textContent = text.replace(' ', '');
+
+      var active = 0;
+      for (var i = 0; i < starts.length; i++) if (p >= starts[i]) active = i;
+      for (var j = 0; j < moments.length; j++) moments[j].classList.toggle('is-active', j === active);
+      barClock.textContent = day3 + ' ' + clocks[active];
+
+      notification.classList.toggle('is-shown', p >= 0.72 && p < 0.9);
     }
 
-    slider.addEventListener('input', update);
-    charging.addEventListener('change', update);
-    document.getElementById('notification-close').addEventListener('click', function () {
-      hideNotification();
-      slider.focus();
-    });
-
-    // A live clock, like the real menu bar.
-    var clock = document.getElementById('bar-clock');
-    function tick() {
-      var now = new Date();
-      clock.textContent = now.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' +
-        now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(render); }
     }
-    tick();
-    setInterval(tick, 30000);
-    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    render();
   })();
 </script>
 </body>

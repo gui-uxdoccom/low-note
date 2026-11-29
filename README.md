@@ -2,14 +2,14 @@
   <img src="Assets/icon.png" width="128" height="128" alt="App icon: a speaker with a battery badge">
 </p>
 
-# JBL Battery
+# Low Note
 
-A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging, and warns you when it gets low.
+A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging, and sends you a note when it gets low. Formerly called JBL Battery.
 
-**Website:** [gui-uxdoccom.github.io/jbl-battery](https://gui-uxdoccom.github.io/jbl-battery/), with a demo you can try in the browser.
+**Website:** [gui-uxdoccom.github.io/low-note](https://gui-uxdoccom.github.io/low-note/), where you can scroll through a day on battery.
 
 <p align="center">
-  <img src="Assets/screenshot-menu.png" width="470" alt="The menu bar shows a speaker icon and 60%. The open menu reads: JBL Go 4: 60%, Last read 2:18 PM, Refresh Now, Forget This Speaker, Quit JBL Battery.">
+  <img src="Assets/screenshot-menu.png" width="470" alt="The menu bar shows a speaker icon and 60%. The open menu reads: JBL Go 4: 60%, Last read 2:18 PM, Refresh Now, Forget This Speaker, Quit Low Note.">
 </p>
 
 ## Why this exists
@@ -51,11 +51,11 @@ Click **Install** in the window that appears and wait for it to finish. If it sa
 ### 2. Download the code
 
 ```bash
-git clone https://github.com/gui-uxdoccom/jbl-battery.git
+git clone https://github.com/gui-uxdoccom/low-note.git
 ```
 
 ```bash
-cd jbl-battery
+cd low-note
 ```
 
 ### 3. Build the app
@@ -64,27 +64,27 @@ cd jbl-battery
 ./build.sh
 ```
 
-After a few seconds it prints `Built build/JBL Battery.app`.
+After a few seconds it prints `Built build/Low Note.app`.
 
 ### 4. Open it
 
 ```bash
-open "build/JBL Battery.app"
+open "build/Low Note.app"
 ```
 
 The app has no window and no Dock icon. Look for a small speaker icon in the menu bar, at the top right of your screen.
 
 ### 5. Answer the two permission questions
 
-- **"JBL Battery" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
-- **"JBL Battery" Notifications:** this one appears as a banner at the top right of the screen. Move the pointer over it and choose **Allow** if you want the low battery warning. The app works without it.
+- **"Low Note" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
+- **"Low Note" Notifications:** this one appears as a banner at the top right of the screen. Move the pointer over it and choose **Allow** if you want the low battery warning. The app works without it.
 
 <p align="center">
-  <img src="Assets/screenshot-bluetooth-prompt.png" width="295" alt="macOS dialog: &quot;JBL Battery&quot; would like to use Bluetooth. JBL Battery connects to your JBL speaker for about a second at a time to read its battery level. Buttons: Don't Allow, Allow.">
+  <img src="Assets/screenshot-bluetooth-prompt.png" width="295" alt="macOS dialog: &quot;Low Note&quot; would like to use Bluetooth. Low Note connects to your JBL speaker for about a second at a time to read its battery level. Buttons: Don't Allow, Allow.">
 </p>
 
 <p align="center">
-  <img src="Assets/screenshot-notification-prompt.png" width="369" alt="macOS banner: &quot;JBL Battery&quot; Notifications. Notifications may include alerts, sounds, and icon badges.">
+  <img src="Assets/screenshot-notification-prompt.png" width="369" alt="macOS banner: &quot;Low Note&quot; Notifications. Notifications may include alerts, sounds, and icon badges.">
 </p>
 
 ### 6. Check that it works
@@ -93,8 +93,8 @@ Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash
 
 ### 7. Keep it
 
-1. Move `build/JBL Battery.app` to your **Applications** folder.
-2. To start it automatically, open **System Settings > General > Login Items** and add JBL Battery.
+1. Move `build/Low Note.app` to your **Applications** folder.
+2. To start it automatically, open **System Settings > General > Login Items** and add Low Note.
 
 ### If something does not work
 
@@ -147,7 +147,7 @@ To add one:
 
 ```bash
 ./test.sh    # unit tests for the protocol parsing
-./build.sh   # builds build/JBL Battery.app
+./build.sh   # builds build/Low Note.app
 ```
 
 - [Sources/BatteryProtocol.swift](Sources/BatteryProtocol.swift): the protocol details (request bytes, reply parsing, supported models). No Bluetooth calls, so it is unit tested.
@@ -163,7 +163,7 @@ The Bluetooth part itself is not covered by automated tests; it needs a real spe
 To see the low battery notification without draining a speaker:
 
 ```bash
-open "build/JBL Battery.app" --args --test-notification
+open "build/Low Note.app" --args --test-notification
 ```
 
 There is no Docker setup, deployment or environment configuration: this is a native macOS app that runs only on the user's Mac and uses no secrets.

@@ -1,4 +1,4 @@
-// JBL Battery: shows a JBL speaker's battery level in the macOS menu bar.
+// Low Note: shows a JBL speaker's battery level in the macOS menu bar.
 //
 // How one reading works
 //   1. Scan for a Bluetooth LE advertisement from a supported speaker.
@@ -64,7 +64,7 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         alertsOffItem.isHidden = true
         menu.addItem(alertsOffItem)
         menu.delegate = self
-        menu.addItem(NSMenuItem(title: "Quit JBL Battery", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Low Note", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
         show(title: " –", info: "Looking for speaker…")
 
@@ -242,7 +242,7 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         statusItem.button?.title = title
         statusItem.button?.toolTip = info
         // VoiceOver reads this instead of the icon plus "⚡".
-        statusItem.button?.setAccessibilityLabel("JBL Battery. \(info)")
+        statusItem.button?.setAccessibilityLabel("Low Note. \(info)")
         infoItem.title = info
         if let t = lastRead {
             let f = DateFormatter(); f.timeStyle = .short
