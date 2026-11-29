@@ -6,6 +6,8 @@
 
 A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging, and warns you when it gets low.
 
+**Website:** [gui-uxdoccom.github.io/jbl-battery](https://gui-uxdoccom.github.io/jbl-battery/), with a demo you can try in the browser.
+
 <p align="center">
   <img src="Assets/screenshot-menu.png" width="470" alt="The menu bar shows a speaker icon and 60%. The open menu reads: JBL Go 4: 60%, Last read 2:18 PM, Refresh Now, Forget This Speaker, Quit JBL Battery.">
 </p>
@@ -153,6 +155,7 @@ To add one:
 - [Sources/main.swift](Sources/main.swift): the menu bar app, Bluetooth handling and notifications.
 - [Tests/main.swift](Tests/main.swift): tests, including frames captured from a real Go 4.
 
+- [docs/index.html](docs/index.html): the project website, a single static page served by GitHub Pages from the `docs` folder.
 - [Scripts/make-icon.swift](Scripts/make-icon.swift): draws the app icon. Run `swift Scripts/make-icon.swift` to regenerate `Assets/AppIcon.icns` and `Assets/icon.png` after changing it.
 
 The Bluetooth part itself is not covered by automated tests; it needs a real speaker.
