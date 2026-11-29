@@ -77,14 +77,14 @@ The app has no window and no Dock icon. Look for a small speaker icon in the men
 ### 5. Answer the two permission questions
 
 - **"Low Note" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
-- **"Low Note" Notifications:** this one appears as a banner at the top right of the screen. Move the pointer over it and choose **Allow** if you want the low battery warning. The app works without it.
+- **"Low Note" Notifications:** this one appears as a banner at the top right of the screen. Move the pointer over it, click **Options**, then choose **Allow** if you want the low battery warning. The app works without it. If the banner disappears before you answer, you can turn notifications on later under **System Settings > Notifications > Low Note**.
 
 <p align="center">
-  <img src="Assets/screenshot-bluetooth-prompt.png" width="295" alt="macOS dialog: &quot;Low Note&quot; would like to use Bluetooth. Low Note connects to your JBL speaker for about a second at a time to read its battery level. Buttons: Don't Allow, Allow.">
+  <img src="Assets/screenshot-bluetooth-prompt.png" width="288" alt="macOS dialog: &quot;Low Note&quot; would like to use Bluetooth. Low Note connects to your JBL speaker for about a second at a time to read its battery level. Buttons: Don't Allow, Allow.">
 </p>
 
 <p align="center">
-  <img src="Assets/screenshot-notification-prompt.png" width="369" alt="macOS banner: &quot;Low Note&quot; Notifications. Notifications may include alerts, sounds, and icon badges.">
+  <img src="Assets/screenshot-notification-prompt.png" width="381" alt="macOS banner: &quot;Low Note&quot; Notifications. Notifications may include alerts, sounds, and icon badges. The Options button is open, showing Allow and Don't Allow.">
 </p>
 
 ### 6. Check that it works
