@@ -35,6 +35,7 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
     var attempt = 0
     var lastRead: Date?
     var lowBattery = LowBatteryAlert()
+    var testAlertPending = CommandLine.arguments.contains("--test-notification")
     // Shown only while macOS is blocking this app's notifications.
     let alertsOffItem = NSMenuItem(title: "Low Battery Alerts Are Off. Open Notification Settings…",
                                    action: #selector(openNotificationSettings), keyEquivalent: "")
@@ -46,9 +47,6 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
             log("notifications \(granted ? "allowed" : "not allowed")" + (error.map { ": \($0.localizedDescription)" } ?? ""))
             self.refreshNotificationState()
-            if CommandLine.arguments.contains("--test-notification") {
-                DispatchQueue.main.async { self.notifyLowBattery(BatteryReading(percent: 10, charging: false)) }
-            }
         }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -103,6 +101,7 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
             log("no answer within \(Int(attemptTimeout))s")
             self.finish()
             self.markStaleIfNeeded()
+            self.sendTestAlertIfRequested()
         }
     }
 
@@ -177,6 +176,15 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
              info: "\(speakerName): \(reading.percent)%" + (reading.charging ? ", charging" : ""))
         if lowBattery.shouldNotify(for: reading) { notifyLowBattery(reading) }
         finish()
+        sendTestAlertIfRequested()
+    }
+
+    /// With --test-notification, shows one sample alert. It waits for the first
+    /// reading (or the first failed attempt) so the alert names the real speaker.
+    func sendTestAlertIfRequested() {
+        guard testAlertPending else { return }
+        testAlertPending = false
+        notifyLowBattery(BatteryReading(percent: 10, charging: false))
     }
 
     func notifyLowBattery(_ reading: BatteryReading) {

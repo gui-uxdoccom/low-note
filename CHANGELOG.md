@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Screenshots of the menu and the Bluetooth permission prompt in the README.
 - Step-by-step install guide with a troubleshooting table.
 
+### Fixed
+
+- The test alert (`--test-notification`) now names the detected speaker instead of a generic "JBL speaker".
+
 ## [0.3.1] - 2026-11-29
 
 ### Added
