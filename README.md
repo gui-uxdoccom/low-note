@@ -1,8 +1,16 @@
+<p align="center">
+  <img src="Assets/icon.png" width="128" height="128" alt="App icon: a speaker with a battery badge">
+</p>
+
 # JBL Battery
 
 A tiny macOS menu bar app that shows your JBL speaker's battery level, with a ⚡ while it is charging, and warns you when it gets low.
 
-macOS does not show the battery of JBL portable speakers, and the JBL Portable app only exists for phones. This app fills that gap.
+## Why this exists
+
+I keep a JBL speaker connected to my Mac and use it every day, including for meetings. The problem was that I never knew when it was about to run out of battery. macOS shows nothing for it, and the JBL Portable app only exists for phones, so the first sign of a low battery was the speaker going quiet in the middle of a call.
+
+This app puts the battery level in the menu bar and sends a notification at 10%, so there is time to plug it in before that happens.
 
 > **Unofficial.** This project is not affiliated with, endorsed by, or supported by JBL or Harman. "JBL" is a trademark of Harman International Industries. The app relies on undocumented behaviour that a firmware update could change.
 
@@ -89,6 +97,8 @@ To add one:
 - [Sources/LowBatteryAlert.swift](Sources/LowBatteryAlert.swift): the rule for when to warn about a low battery. Also unit tested.
 - [Sources/main.swift](Sources/main.swift): the menu bar app, Bluetooth handling and notifications.
 - [Tests/main.swift](Tests/main.swift): tests, including frames captured from a real Go 4.
+
+- [Scripts/make-icon.swift](Scripts/make-icon.swift): draws the app icon. Run `swift Scripts/make-icon.swift` to regenerate `Assets/AppIcon.icns` and `Assets/icon.png` after changing it.
 
 The Bluetooth part itself is not covered by automated tests; it needs a real speaker.
 

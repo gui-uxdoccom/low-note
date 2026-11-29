@@ -6,7 +6,8 @@ VERSION="$(cat VERSION)"
 APP="build/JBL Battery.app"
 
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp Assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 swiftc -O Sources/BatteryProtocol.swift Sources/LowBatteryAlert.swift Sources/main.swift -o "$APP/Contents/MacOS/JBLBattery"
 
 cat > "$APP/Contents/Info.plist" <<EOF
@@ -16,6 +17,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <key>CFBundleIdentifier</key><string>local.jbl-battery</string>
 <key>CFBundleName</key><string>JBL Battery</string>
 <key>CFBundleExecutable</key><string>JBLBattery</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
 <key>CFBundleVersion</key><string>$VERSION</string>
