@@ -188,6 +188,18 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         let request = UNNotificationRequest(identifier: "low-battery", content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request) { error in
             log("low battery notification " + (error.map { "failed: \($0.localizedDescription)" } ?? "requested"))
+            guard CommandLine.arguments.contains("--test-notification") else { return }
+            // Troubleshooting details for the test alert: how macOS is set to
+            // show this app's notifications, and whether it kept this one.
+            let center = UNUserNotificationCenter.current()
+            center.getNotificationSettings { s in
+                let style = ["none", "banner", "alert"][min(Int(s.alertStyle.rawValue), 2)]
+                log("alert style: \(style), alerts \(s.alertSetting == .enabled ? "on" : "off"), "
+                    + "notification center \(s.notificationCenterSetting == .enabled ? "on" : "off")")
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                center.getDeliveredNotifications { log("in Notification Center: \($0.count)") }
+            }
         }
     }
 
