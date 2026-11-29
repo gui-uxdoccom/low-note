@@ -1,0 +1,66 @@
+// Unit tests for the protocol parsing. Run with ./test.sh
+// Frames marked "captured" were recorded from a real JBL Go 4.
+
+import Foundation
+
+var failures = 0
+var count = 0
+
+func expect<T: Equatable>(_ actual: T, _ expected: T, _ name: String) {
+    count += 1
+    if actual == expected {
+        print("ok    \(name)")
+    } else {
+        failures += 1
+        print("FAIL  \(name): expected \(expected), got \(actual)")
+    }
+}
+
+func reading(_ bytes: [UInt8]) -> BatteryReading? {
+    JBLProtocol.batteryReading(fromNotification: Data(bytes))
+}
+
+func product(_ bytes: [UInt8]) -> String? {
+    JBLProtocol.product(fromManufacturerData: Data(bytes))
+}
+
+// Battery notifications
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44, 0xBC]), BatteryReading(percent: 60, charging: true),
+       "captured: 60% while charging")
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44, 0x3C]), BatteryReading(percent: 60, charging: false),
+       "60% on battery")
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44, 0x64]), BatteryReading(percent: 100, charging: false),
+       "100%")
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44, 0x00]), BatteryReading(percent: 0, charging: false),
+       "0%")
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44, 0xE4]), BatteryReading(percent: 100, charging: true),
+       "100% while charging")
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44, 0x7F]), BatteryReading(percent: 100, charging: false),
+       "out-of-range value is capped at 100")
+
+// Things that are not battery notifications
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x4F, 0x01]), nil, "captured: other token (0x4F) is ignored")
+expect(reading([0xAA, 0x12, 0x04, 0x00, 0x42, 0x20, 0xE4]), nil, "captured: product ID token is ignored")
+expect(reading([0xAA, 0xA2, 0x00]), nil, "captured: other frame type is ignored")
+expect(reading([0xAA, 0x12, 0x03, 0x00, 0x44]), nil, "truncated frame is ignored")
+expect(reading([0xAA, 0x12, 0x09, 0x00, 0x44, 0x3C]), nil, "length longer than the data is ignored")
+expect(reading([0x00, 0x12, 0x03, 0x00, 0x44, 0x3C]), nil, "wrong header is ignored")
+expect(reading([]), nil, "empty data is ignored")
+
+// A Data slice does not start at index 0; parsing must still work.
+let padded = Data([0xFF, 0xFF, 0xAA, 0x12, 0x03, 0x00, 0x44, 0xBC])
+expect(JBLProtocol.batteryReading(fromNotification: padded.dropFirst(2)),
+       BatteryReading(percent: 60, charging: true), "works on a Data slice")
+
+// Advertisements
+expect(product([0x57, 0x00, 0xE4, 0x20, 0x01, 0xB0, 0x47, 0x3E, 0x4E, 0x05, 0x09, 0x00]), "JBL Go 4",
+       "captured: Go 4 advertisement")
+expect(product([0x57, 0x00, 0x40, 0x20, 0x01, 0x74, 0x00, 0x00]), nil, "unsupported Harman product is ignored")
+expect(product([0x4C, 0x00, 0xE4, 0x20]), nil, "other manufacturer is ignored")
+expect(product([0x57, 0x00, 0xE4]), nil, "short advertisement is ignored")
+
+// The request the app sends
+expect(JBLProtocol.batteryRequest, [0xAA, 0x13, 0x02, 0x00, 0x44], "battery request bytes")
+
+print("\n\(count - failures)/\(count) passed")
+exit(failures == 0 ? 0 : 1)

@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-11-29
+
+### Added
+
+- Menu bar app that shows a JBL speaker's battery percentage, with a ⚡ while charging.
+- Support for the JBL Go 4, confirmed on firmware V1.25.
+- Readings every three minutes, plus **Refresh Now**.
+- **Forget This Speaker**, to switch to a different speaker.
+- Spoken description of the battery state for VoiceOver.
+- Unit tests for the protocol parsing, and build and test scripts.

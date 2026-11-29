@@ -1,0 +1,9 @@
+# Build output
+build/
+*.app/
+
+# macOS
+.DS_Store
+
+# Secrets (none are used today; ignored as a safeguard)
+.env
