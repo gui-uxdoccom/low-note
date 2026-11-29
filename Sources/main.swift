@@ -202,6 +202,8 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
             let center = UNUserNotificationCenter.current()
             center.getNotificationSettings { s in
                 let style = ["none", "banner", "alert"][min(Int(s.alertStyle.rawValue), 2)]
+                let status = ["not asked", "denied", "authorized", "provisional", "ephemeral"][min(Int(s.authorizationStatus.rawValue), 4)]
+                log("permission: \(status)")
                 log("alert style: \(style), alerts \(s.alertSetting == .enabled ? "on" : "off"), "
                     + "notification center \(s.notificationCenterSetting == .enabled ? "on" : "off")")
             }
@@ -225,6 +227,18 @@ final class App: NSObject, NSApplicationDelegate, CBCentralManagerDelegate, CBPe
         if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    // Clicking the alert opens Low Note's menu and takes a fresh reading, so the
+    // click leads somewhere: the current level and the app's controls.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        DispatchQueue.main.async {
+            log("alert clicked")
+            self.poll()
+            self.statusItem.button?.performClick(nil)
+        }
+        completionHandler()
     }
 
     // Show the alert even if the app's menu happens to be open.

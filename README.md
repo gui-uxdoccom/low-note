@@ -113,6 +113,7 @@ Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash
 - The app remembers the first supported speaker it finds, so a neighbour's speaker is ignored. Use **Forget This Speaker** to switch to a different one.
 - Readings refresh every three minutes.
 - When the speaker falls to 10% and is not charging, you get one notification. It will not repeat until the speaker has been charged.
+- Click the notification to open Low Note's menu with a fresh reading.
 - If macOS is blocking the app's notifications, the menu shows **Low Battery Alerts Are Off. Open Notification Settings…**, which takes you to the place to turn them on.
 
 ## How it works
