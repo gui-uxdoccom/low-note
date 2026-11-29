@@ -93,8 +93,17 @@ Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash
 
 ### 7. Keep it
 
-1. Move `build/Low Note.app` to your **Applications** folder.
+1. Install it into your **Applications** folder. This one command builds the app, copies it there and opens it:
+
+   ```bash
+   ./install.sh
+   ```
+
 2. To start it automatically, open **System Settings > General > Login Items** and add Low Note.
+
+If you quit Low Note, reopen it like any other app: press ⌘ Space, type "Low Note" and press Return, or open it from the Applications folder. It has no Dock icon; look for the speaker in the menu bar.
+
+To update later, download the new code and run `./install.sh` again.
 
 ### If something does not work
 
