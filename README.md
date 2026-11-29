@@ -9,7 +9,7 @@ A tiny macOS menu bar app that shows your JBL speaker's battery level, with a âš
 **Website:** [gui-uxdoccom.github.io/low-note](https://gui-uxdoccom.github.io/low-note/), where you can scroll through a day on battery.
 
 <p align="center">
-  <img src="Assets/screenshot-menu.png" width="470" alt="The menu bar shows a speaker icon and 45%. The open menu reads: JBL Go 4: 45%, Last read 4:54 PM, Refresh Now, Forget This Speaker, Quit Low Note.">
+  <img src="Assets/screenshot-menu.png" width="470" alt="The menu bar shows a speaker icon, a little over half filled, next to 60% and a charging bolt. The open menu reads: JBL Go 4: 60%, charging, Last read 5:51 PM, Refresh Now, Forget This Speaker, Quit Low Note.">
 </p>
 
 ## Why this exists
