@@ -73,6 +73,10 @@ The app has no window and no Dock icon. Look for a small speaker icon in the men
 - **"JBL Battery" would like to use Bluetooth:** choose **Allow**. The app cannot read the speaker without it.
 - **Notifications:** choose **Allow** if you want the low battery warning. The app works without it.
 
+<p align="center">
+  <img src="Assets/screenshot-bluetooth-prompt.png" width="295" alt="macOS dialog: &quot;JBL Battery&quot; would like to use Bluetooth. JBL Battery connects to your JBL speaker for about a second at a time to read its battery level. Buttons: Don't Allow, Allow.">
+</p>
+
 ### 6. Check that it works
 
 Turn your speaker on and keep it near your Mac. Within about 20 seconds the dash next to the speaker icon turns into a percentage.

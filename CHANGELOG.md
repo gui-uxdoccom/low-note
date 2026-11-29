@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Screenshot of the menu in the README.
+- Screenshots of the menu and the Bluetooth permission prompt in the README.
 - Step-by-step install guide with a troubleshooting table.
 
 ## [0.3.1] - 2026-11-29
