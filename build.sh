@@ -26,5 +26,8 @@ cat > "$APP/Contents/Info.plist" <<EOF
 EOF
 
 # Ad-hoc signature: enough to run on the Mac that built it.
-codesign -s - -f "$APP"
+# The explicit requirement ties the app's identity to its bundle ID instead of
+# to this exact build, so macOS keeps the Bluetooth and notification
+# permissions when the app is rebuilt.
+codesign -s - -f -r='designated => identifier "local.jbl-battery"' "$APP"
 echo "Built $APP (version $VERSION)"

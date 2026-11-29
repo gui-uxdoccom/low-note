@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-11-29
+
+### Fixed
+
+- Notifications were refused by macOS after the app was rebuilt, even when allowed in System Settings. The build now gives the app a stable identity, so Bluetooth and notification permissions survive rebuilds.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
