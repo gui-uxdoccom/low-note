@@ -163,6 +163,7 @@ To add one:
 - [Tests/main.swift](Tests/main.swift): tests, including frames captured from a real Go 4.
 
 - [docs/index.html](docs/index.html): the project website, a single static page served by GitHub Pages from the `docs` folder.
+- [Scripts/make-share-image.swift](Scripts/make-share-image.swift): draws `docs/share.png`, the wide image shown when the website's link is shared.
 - [Scripts/make-icon.swift](Scripts/make-icon.swift): draws the app icon. Run `swift Scripts/make-icon.swift` to regenerate `Assets/AppIcon.icns` and `Assets/icon.png` after changing it.
 
 The Bluetooth part itself is not covered by automated tests; it needs a real speaker.

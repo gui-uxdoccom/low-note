@@ -1,0 +1,32 @@
+# Low Note
+
+> Low Note is a free, open source macOS menu bar app that shows a JBL speaker's battery level and sends one notification at 10%, before the speaker cuts out. It was formerly called JBL Battery. It is an unofficial project, not affiliated with JBL or Harman.
+
+Key facts:
+
+- Platform: macOS 12 or later. There is no Windows, Linux, iOS or Android version.
+- Supported speakers: JBL Go 4 only, confirmed on a real speaker. Other JBL portable speakers (Charge, Flip, Clip, Xtreme) are not supported yet. JBL headphones and earbuds are not supported.
+- Price and license: free, MIT license.
+- Install: there is no ready-made download. You build it on your own Mac with a few Terminal commands, which takes about five minutes. An app downloaded without paid Apple signing would be blocked by macOS.
+- How it works: about every three minutes it connects to the speaker over Bluetooth LE for roughly a second, asks for the battery level the same way the JBL Portable phone app does, and disconnects. It does not affect audio playback.
+- Menu bar: a speaker icon that is an outline when the battery is flat and fills up solid as it charges, with the percentage beside it and a bolt while charging.
+- Privacy: the app has no networking code, collects nothing, and stores one setting, the identifier of the speaker to follow.
+- Why it exists: macOS does not show the battery level of JBL portable speakers, and the JBL Portable app only exists for phones.
+
+## Docs
+
+- [Website](https://gui-uxdoccom.github.io/low-note/): what the app does, shown as a day on battery
+- [README](https://github.com/gui-uxdoccom/low-note/blob/main/README.md): full description, usage and how it works
+- [Install guide](https://github.com/gui-uxdoccom/low-note#install-step-by-step): step-by-step install, permissions and troubleshooting
+- [Adding a speaker model](https://github.com/gui-uxdoccom/low-note#adding-a-speaker-model): how to confirm and add another JBL speaker
+
+## Source
+
+- [Repository](https://github.com/gui-uxdoccom/low-note): Swift source code, tests and build scripts
+- [Protocol details](https://github.com/gui-uxdoccom/low-note/blob/main/Sources/BatteryProtocol.swift): the Bluetooth request and reply format the app relies on
+- [License](https://github.com/gui-uxdoccom/low-note/blob/main/LICENSE): MIT
+
+## Optional
+
+- [Changelog](https://github.com/gui-uxdoccom/low-note/blob/main/CHANGELOG.md): version history
+- [Releases](https://github.com/gui-uxdoccom/low-note/releases): release notes
