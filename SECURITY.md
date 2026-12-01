@@ -1,21 +1,41 @@
 # Security Policy
 
-## Supported Versions
+Low Note is a small hobby project maintained by one person in their spare time. Security reports are welcome and taken seriously, but there is no guaranteed response time.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Supported versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Only the latest release receives fixes. If you built an older version, update first (`git pull`, then `./install.sh`) and check whether the problem is still there.
 
-## Reporting a Vulnerability
+| Version | Supported |
+|---|---|
+| Latest release | Yes |
+| Anything older | No |
 
-Use this section to tell people how to report a vulnerability.
+## Reporting a vulnerability
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Please do not open a public issue for a security problem, because that shows it to everyone before it can be fixed.
+
+Instead, report it privately:
+
+1. Open the repository's [Security tab](https://github.com/gui-uxdoccom/low-note/security).
+2. Click **Report a vulnerability**.
+3. Describe what you found, how to reproduce it, and which version and macOS release you used.
+
+Only the maintainer can see the report.
+
+## What to expect
+
+- A reply when the maintainer next has time for the project, usually within a couple of weeks.
+- If the problem is confirmed, a fix in a new release, with credit to you in the changelog unless you prefer to stay anonymous.
+- If it is not considered a security problem, an explanation of why.
+
+## What the app can and cannot do
+
+Knowing the app's reach helps judge a report:
+
+- It talks to one JBL speaker over Bluetooth LE, to read the battery level.
+- It has no network code and collects no data.
+- It stores one setting on your Mac: the identifier of the speaker it follows.
+- It needs the Bluetooth permission, and optionally the notification permission.
+
+Problems in the speaker's own firmware or in JBL's apps are outside this project; please report those to JBL.

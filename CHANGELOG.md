@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Website: anonymous, cookie-free visit counting with Umami, with a note in the footer. The app itself still collects nothing.
 - Website: a "Common questions" section in plain search-friendly language, with matching structured data.
+- A security policy (`SECURITY.md`) explaining how to report a security problem privately through GitHub.
 - Website discoverability: a sitemap, a canonical link, structured data describing the app, a wide image for link previews, and an `llms.txt` summary for AI tools.
 
 ### Changed
