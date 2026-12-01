@@ -13,6 +13,16 @@ Key facts:
 - Privacy: the app has no networking code, collects nothing, and stores one setting, the identifier of the speaker to follow.
 - Why it exists: macOS does not show the battery level of JBL portable speakers, and the JBL Portable app only exists for phones.
 
+## Common questions
+
+- How do I see my JBL speaker's battery level on a Mac? macOS does not show it. Low Note adds it: a small speaker icon in the menu bar that fills up as the battery charges, with the percentage beside it.
+- Why doesn't macOS show the battery of my JBL speaker? The Bluetooth menu only shows battery levels that a device reports in one of the standard ways, as headsets, keyboards and mice do. JBL portable speakers report theirs only through JBL's own app, so macOS has nothing to display.
+- Is there a JBL Portable app for Mac? No. The JBL Portable app exists for iPhone and Android only. Low Note asks the speaker for its battery level the same way that app does, from your Mac.
+- Which JBL speakers does Low Note work with? The JBL Go 4, confirmed on a real speaker. Other JBL portable speakers, such as the Charge, Flip, Clip and Xtreme, are not supported yet, because each model has to be confirmed on real hardware first. JBL headphones and earbuds are not supported.
+- Can I get a warning before my JBL speaker runs out of battery? Yes. Low Note sends one Mac notification when the speaker falls to 10% and is not charging, so there is time to plug it in.
+- Does Low Note interrupt my music or calls? No. It connects for about a second every three minutes over a separate Bluetooth connection, and the sound connection is not touched.
+- Is Low Note free, and is it safe? It is free and open source under the MIT license. The app has no networking code, collects nothing, and anyone can read exactly what it does. It needs macOS 12 or later.
+
 ## Docs
 
 - [Website](https://gui-uxdoccom.github.io/low-note/): what the app does, shown as a day on battery

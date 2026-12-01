@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Website: a "Common questions" section in plain search-friendly language, with matching structured data.
 - Website discoverability: a sitemap, a canonical link, structured data describing the app, a wide image for link previews, and an `llms.txt` summary for AI tools.
 
 ### Changed

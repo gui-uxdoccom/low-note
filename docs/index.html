@@ -37,6 +37,71 @@
   "sameAs": "https://github.com/gui-uxdoccom/low-note"
 }
 </script>
+<!-- The same questions and answers as the "Common questions" section, for search engines. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I see my JBL speaker's battery level on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS does not show it. Low Note adds it: a small speaker icon in the menu bar that fills up as the battery charges, with the percentage beside it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why doesn't macOS show the battery of my JBL speaker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Bluetooth menu only shows battery levels that a device reports in one of the standard ways, as headsets, keyboards and mice do. JBL portable speakers report theirs only through JBL's own app, so macOS has nothing to display."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a JBL Portable app for Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The JBL Portable app exists for iPhone and Android only. Low Note asks the speaker for its battery level the same way that app does, from your Mac."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which JBL speakers does Low Note work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The JBL Go 4, confirmed on a real speaker. Other JBL portable speakers, such as the Charge, Flip, Clip and Xtreme, are not supported yet, because each model has to be confirmed on real hardware first. JBL headphones and earbuds are not supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a warning before my JBL speaker runs out of battery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Low Note sends one Mac notification when the speaker falls to 10% and is not charging, so there is time to plug it in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Low Note interrupt my music or calls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It connects for about a second every three minutes over a separate Bluetooth connection, and the sound connection is not touched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Low Note free, and is it safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free and open source under the MIT license. The app has no networking code, collects nothing, and anyone can read exactly what it does. It needs macOS 12 or later."
+      }
+    }
+  ]
+}
+</script>
 <style>
   /* Palette: the navy, off-white and charge green of the app icon, plus a hot
      pink that only appears when the battery is nearly gone. */
@@ -232,6 +297,7 @@
     font-family: var(--display); font-weight: 800;
     font-size: clamp(1.9rem, 4.6vw, 2.9rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.1rem;
   }
+  .reading h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.015em; margin: 2rem 0 0.4rem; max-width: 34ch; }
   p { margin: 0 0 1.1rem; max-width: 62ch; }
   .fineprint { font-size: 0.95rem; color: var(--ink-soft); }
   ol.steps { margin: 0 0 1.5rem; padding-left: 1.4rem; max-width: 62ch; }
@@ -266,6 +332,7 @@
     <a class="app-name" href="#top">Low Note</a>
     <a href="#install">Install</a>
     <a class="optional" href="#speakers">Speakers</a>
+    <a class="optional" href="#questions">Questions</a>
     <a href="https://github.com/gui-uxdoccom/low-note">GitHub</a>
   </nav>
   <!-- Decorative: mirrors the battery in the story below. -->
@@ -365,6 +432,24 @@
         <li>Stores one setting: which speaker to follow.</li>
         <li>Is open source, so anyone can read exactly what it does.</li>
       </ul>
+    </section>
+
+    <section id="questions">
+      <h2>Common questions</h2>
+      <h3>How do I see my JBL speaker's battery level on a Mac?</h3>
+      <p>macOS does not show it. Low Note adds it: a small speaker icon in the menu bar that fills up as the battery charges, with the percentage beside it.</p>
+      <h3>Why doesn't macOS show the battery of my JBL speaker?</h3>
+      <p>The Bluetooth menu only shows battery levels that a device reports in one of the standard ways, as headsets, keyboards and mice do. JBL portable speakers report theirs only through JBL's own app, so macOS has nothing to display.</p>
+      <h3>Is there a JBL Portable app for Mac?</h3>
+      <p>No. The JBL Portable app exists for iPhone and Android only. Low Note asks the speaker for its battery level the same way that app does, from your Mac.</p>
+      <h3>Which JBL speakers does Low Note work with?</h3>
+      <p>The JBL Go 4, confirmed on a real speaker. Other JBL portable speakers, such as the Charge, Flip, Clip and Xtreme, are not supported yet, because each model has to be confirmed on real hardware first. JBL headphones and earbuds are not supported.</p>
+      <h3>Can I get a warning before my JBL speaker runs out of battery?</h3>
+      <p>Yes. Low Note sends one Mac notification when the speaker falls to 10% and is not charging, so there is time to plug it in.</p>
+      <h3>Does Low Note interrupt my music or calls?</h3>
+      <p>No. It connects for about a second every three minutes over a separate Bluetooth connection, and the sound connection is not touched.</p>
+      <h3>Is Low Note free, and is it safe?</h3>
+      <p>It is free and open source under the MIT license. The app has no networking code, collects nothing, and anyone can read exactly what it does. It needs macOS 12 or later.</p>
     </section>
   </div>
 </main>
